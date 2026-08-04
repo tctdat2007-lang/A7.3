@@ -32,6 +32,10 @@ public class CurrencyConverterView extends Application {
 
         controller = new CurrencyConverterController();
 
+        // Vì bài 7.4 dùng drop-and-create,
+        // cần thêm lại dữ liệu currency sau khi bảng được tạo.
+        controller.initializeCurrencies();
+
         Label titleLabel =
                 new Label("Currency Converter");
 
@@ -160,6 +164,13 @@ public class CurrencyConverterView extends Application {
             }
 
             double result = controller.convert(
+                    amount,
+                    sourceCurrency,
+                    targetCurrency
+            );
+
+            // Bài 7.4: lưu giao dịch vào database
+            controller.saveTransaction(
                     amount,
                     sourceCurrency,
                     targetCurrency

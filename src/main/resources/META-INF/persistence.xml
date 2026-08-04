@@ -16,12 +16,13 @@
         </provider>
 
         <class>entity.Currency</class>
+        <class>entity.Transaction</class>
 
         <properties>
 
             <property
                     name="jakarta.persistence.jdbc.url"
-                    value="jdbc:mariadb://localhost:3306/currency_converter"/>
+                    value="jdbc:mariadb://localhost:3306/currency_converter_74"/>
 
             <property
                     name="jakarta.persistence.jdbc.user"
@@ -37,7 +38,7 @@
 
             <property
                     name="jakarta.persistence.schema-generation.database.action"
-                    value="none"/>
+                    value="drop-and-create"/>
 
             <property
                     name="jakarta.persistence.sql-dialect"
